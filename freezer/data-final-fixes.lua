@@ -55,7 +55,7 @@ for _, category in pairs(data.raw) do
                 local original_icons = frozen_item.icons or {}
                 frozen_item.icons = {
                     {
-                        icon = "__freezer__/graphics/icons/ice.png",
+                        icon = "__freezer-forked__/graphics/icons/ice.png",
                         icon_size = 64
                     }
                 }
@@ -71,7 +71,7 @@ for _, category in pairs(data.raw) do
                     table.insert(frozen_item.icons, original_icon)
                 end
                 table.insert(frozen_item.icons,  {
-                    icon = "__freezer__/graphics/icons/ice-translucent.png",
+                    icon = "__freezer-forked__/graphics/icons/ice-translucent.png",
                     icon_size = 64
                 })
                 frozen_item.icon = nil
@@ -104,6 +104,10 @@ data:extend(frozen_items)
 local base_recipe = {
     type = "recipe",
     category = "freezer-category",
+    allow_productivity = false,
+    allow_quality = false,
+    allowed_module_categories = {"efficiency", "speed"},
+    maximum_productivity = 0,
     enabled = false,
     energy_required = 3,
     ingredients = {
@@ -131,8 +135,6 @@ for _, item in pairs(frozen_items) do
     local o_name = string.sub(item.name, 12)
     recipe.ingredients[2].name = o_name
     recipe.category = "freezer-cryogenics-category"
-    recipe.allow_productivity = false
-    recipe.allow_quality = false
     recipe.results[1].name = item.name
     recipe.name = "MOD-FREEZE-" .. o_name
     recipe.localised_name = {"custom.freeze", item.localised_name[2]}
@@ -151,18 +153,15 @@ for _, item in pairs(frozen_items) do
     local recipe = util.table.deepcopy(base_recipe)
     local o_name = string.sub(item.name, 12)
     recipe.ingredients = {{type = "item", name = item.name, amount = 1}}
+    recipe.category = "smelting"
     recipe.results[1].name = o_name
     recipe.name = "MOD-UNFREEZE-" .. item.name
     recipe.localised_name = {"custom.unfreeze", item.localised_name[2]}
     recipe.order = item.order
     recipe.subgroup = "unfreezing-subgroup"
-    recipe.category = "smelting"
-    recipe.allow_productivity = false
-    recipe.allow_quality = false
-    recipe.allowed_module_categories = {"efficiency", "speed"}
     recipe.icons = util.table.deepcopy(item.icons)
     table.insert(recipe.icons, {
-        icon = "__freezer__/graphics/icons/fire.png",
+        icon = "__freezer-forked__/graphics/icons/fire.png",
         icon_size = 64
     })
     local unlock = {
@@ -179,7 +178,7 @@ table.insert(data.raw["assembling-machine"]["cryogenic-plant"].crafting_categori
 
 local cargo_wagon_freezer = table.deepcopy(data.raw["cargo-wagon"]["cargo-wagon"])
 cargo_wagon_freezer.name = "cargo-wagon-freezer"
-cargo_wagon_freezer.icon = "__freezer__/graphics/icons/cargo-wagon-freezer.png"
+cargo_wagon_freezer.icon = "__freezer-forked__/graphics/icons/cargo-wagon-freezer.png"
 cargo_wagon_freezer.icon_size = 64
 cargo_wagon_freezer.weight = cargo_wagon_freezer.weight * 1.2
 cargo_wagon_freezer.inventory_size = cargo_wagon_freezer.inventory_size * 0.5
@@ -193,7 +192,7 @@ cargo_wagon_freezer.pictures.rotated.layers[2].tint = tint
 cargo_wagon_freezer.pictures.sloped.layers[1].tint = tint
 cargo_wagon_freezer.pictures.sloped.layers[2].tint = tint
 
-cargo_wagon_freezer.minimap_representation.filename = "__freezer__/graphics/icons/cargo-wagon-freezer-minimap-representation.png"
+cargo_wagon_freezer.minimap_representation.filename = "__freezer-forked__/graphics/icons/cargo-wagon-freezer-minimap-representation.png"
 -- Add Equipment Grid
 cargo_wagon_freezer.equipment_grid = "cargo-wagon-freezer-equipment-grid"
 cargo_wagon_freezer.minable.result = "cargo-wagon-freezer"
@@ -218,28 +217,28 @@ end
 
 update_sprite(
     cargo_wagon_freezer.vertical_doors.layers[1],
-    "__freezer__/graphics/entity/cargo-wagon-freezer/cargo-wagon-door-vertical.png",
+    "__freezer-forked__/graphics/entity/cargo-wagon-freezer/cargo-wagon-door-vertical.png",
     118,
     402
 )
 
 update_sprite(
     cargo_wagon_freezer.vertical_doors.layers[2],
-    "__freezer__/graphics/entity/cargo-wagon-freezer/cargo-wagon-door-vertical-mask.png",
+    "__freezer-forked__/graphics/entity/cargo-wagon-freezer/cargo-wagon-door-vertical-mask.png",
     110,
     332
 )
 
 update_sprite(
     cargo_wagon_freezer.horizontal_doors.layers[1],
-    "__freezer__/graphics/entity/cargo-wagon-freezer/cargo-wagon-door-horizontal.png",
+    "__freezer-forked__/graphics/entity/cargo-wagon-freezer/cargo-wagon-door-horizontal.png",
     438,
     84
 )
 
 update_sprite(
     cargo_wagon_freezer.horizontal_doors.layers[2],
-    "__freezer__/graphics/entity/cargo-wagon-freezer/cargo-wagon-door-horizontal-mask.png",
+    "__freezer-forked__/graphics/entity/cargo-wagon-freezer/cargo-wagon-door-horizontal-mask.png",
     368,
     80
 )

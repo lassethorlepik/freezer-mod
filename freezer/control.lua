@@ -8,32 +8,50 @@ script.on_configuration_changed(function()
     storage.spoilage_freezer_wagons = storage.spoilage_freezer_wagons or {}
 end)
 
+local all_freezers = {
+    "spoilables-freezer",
+    "spoilables-freezer-active-provider",
+    "spoilables-freezer-provider",
+    "spoilables-freezer-storage",
+    "spoilables-freezer-buffer",
+    "spoilables-freezer-requester",
+}
+
+local freezer_set = {}
+for _,l in ipairs(all_freezers) do
+    freezer_set[l] = true
+end
+
 local event_filter = {
     {filter="name", name="spoilables-freezer"},
+    {filter="name", name="spoilables-freezer-active-provider"},
+    {filter="name", name="spoilables-freezer-provider"},
+    {filter="name", name="spoilables-freezer-storage"},
+    {filter="name", name="spoilables-freezer-buffer"},
+    {filter="name", name="spoilables-freezer-requester"},
     {filter="name", name="cargo-wagon-freezer"},
 }
 
 local function on_built(event)
     local entity = event.entity
-    if entity.name == "spoilables-freezer" then
+    if freezer_set[entity.name] then
         local surf = entity.surface
-        local planet = surf.planet
-        local temp = -270
-        if planet then
-            temp = planet.prototype.surface_properties.temperature or 18
-        end
-        local power = math.max(temp, 0) / 18
-        entity.power_usage = power * 1000000 / 60
-        local container = surf.create_entity{
-            name = "spoilables-freezer-container",
+        local power = surf.create_entity{
+            name = "spoilables-freezer-interface",
             position = entity.position,
             force = entity.force,
             raise_built = false,
             create_build_effect_smoke = false,
             quality = entity.quality
         }
-        container.destructible = false
-        storage.spoilage_freezers[entity.unit_number] = {entity = entity, container = container}
+        power.destructible = false
+        local planet = surf.planet
+        local temp = 0.0
+        if planet then
+            temp = planet.prototype.surface_properties.temperature or 291.15
+        end
+        power.power_usage = math.max(temp - 273.15, 0) / 18 * 1000000 / 60
+        storage.spoilage_freezers[entity.unit_number] = {entity = entity, power = power}
     elseif entity.name == "cargo-wagon-freezer" then
         storage.spoilage_freezer_wagons[entity.unit_number] = entity
     end
@@ -41,28 +59,20 @@ end
 
 local function on_entity_removed(event)
     local entity = event.entity
-    if entity.name == "spoilables-freezer" then
+    if freezer_set[entity.name] then
         local data = storage.spoilage_freezers[entity.unit_number]
         if data then
-            local container = data.container
-            if container and container.valid then
-                local inv = container.get_inventory(defines.inventory.chest)
-                for i = 1, #inv do
-                    local item_stack = inv[i]
-                    if item_stack and item_stack.valid_for_read then
-                        entity.surface.spill_item_stack{position=entity.position, stack=item_stack, enable_looted=true, force=entity.force, allow_belts=false}
-                    end
-                end
-                container.destroy()
-            end
+            data.power.destroy()
         end
         storage.spoilage_freezers[entity.unit_number] = nil
     elseif entity.name == "cargo-wagon-freezer" then
         storage.spoilage_freezer_wagons[entity.unit_number] = nil
         for index, equipment in ipairs(entity.grid.equipment) do
             local item = equipment.prototype.take_result
-            local item_stack = {name=item.name, count=1, quality=equipment.quality}
-            entity.surface.spill_item_stack{position=entity.position, stack=item_stack, enable_looted=true, force=entity.force, allow_belts=false}
+            if not item == nil then
+                local item_stack = {name=item.name, count=1, quality=equipment.quality}
+                entity.surface.spill_item_stack{position=entity.position, stack=item_stack, enable_looted=true, force=entity.force, allow_belts=false}
+            end
         end
     end
 end
@@ -109,13 +119,13 @@ end
 script.on_nth_tick(300, function(event)
     for unit_nr, data in pairs(storage.spoilage_freezers) do
         local entity = data.entity
-        local container = data.container
+        local power = data.power
         if not entity or not entity.valid then
             storage.spoilage_freezers[unit_nr] = nil
             goto continue
         end
-        if entity.energy > 5000000 or is_subzero(entity) then -- 5MJ
-            freeze_container_items(container, defines.inventory.chest)
+        if power.energy > 5000000 or is_subzero(entity) then -- 5MJ
+            freeze_container_items(entity, defines.inventory.chest)
         end
         ::continue::
     end
@@ -138,7 +148,7 @@ script.on_event(defines.events.on_gui_opened, function(event)
     local player = game.players[event.player_index]
     local entity = event.entity
     if entity then
-        if entity.name == "spoilables-freezer" then
+        if entity.name == "spoilables-freezer-interface" then
             player.opened = nil  -- Prevent GUI from opening
         end
     end

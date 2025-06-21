@@ -1,4 +1,31 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.1.6
+Date: 27.05.2025
+  Bugfixes:
+    - removed "Catalysed Ice" form the list of valid recipies for calculating the recycling speed (reported by Warriordude118)
+---------------------------------------------------------------------------------------------------
+Version: 1.1.5
+Date: 18.04.2025
+  Features:
+    - Added a recipe that uses ice as a catalyst to faster produce more ice
+---------------------------------------------------------------------------------------------------
+Version: 1.1.4
+Date: 18.04.2025
+  Bugfixes:
+    - Added a migrations for switching from the original freezer mod to the fork
+---------------------------------------------------------------------------------------------------
+Version: 1.1.3
+Date: 18.04.2025
+  Info:
+    - Created the fork
+  Features:
+    - Added Logistics Refrigerators
+  Bugfixes:
+    - Fixed a crash that occurred when deconstructing a wagon with ghost equipment
+    - Fixed blueprints of refrigerators not including wires and filters
+  Changes:
+    - replaced proprietary temperature implementation with temperature from planetlib
+---------------------------------------------------------------------------------------------------
 Version: 1.1.2
 Date: 31.01.2025
   Info:
