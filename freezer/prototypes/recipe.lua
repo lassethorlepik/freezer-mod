@@ -2,7 +2,7 @@ data:extend({
     {
         type = "recipe",
         name = "freezer",
-        category = "crafting",
+        categories = {"crafting"},
         enabled = false,
         energy_required = 5,
         order = "1",
@@ -40,7 +40,7 @@ data:extend({
     {
         type = "recipe",
         name = "freeze-water",
-        category = "freezer-cryogenics-category",
+        categories = {"freezer-cryogenics-category"},
         order = "1",
         subgroup = "ice-subgroup",
         enabled = false,
@@ -63,7 +63,7 @@ data:extend({
     {
         type = "recipe",
         name = "spoilables-freezer",
-        category = "crafting",
+        categories = {"crafting"},
         enabled = false,
         energy_required = 5,
         order = "2",
@@ -101,7 +101,7 @@ data:extend({
     {
         type = "recipe",
         name = "cargo-wagon-freezer",
-        category = "crafting-with-fluid",
+        categories = {"crafting-with-fluid"},
         enabled = false,
         energy_required = 5,
         order = "3",

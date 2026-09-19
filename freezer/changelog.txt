@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------
+Version: 1.2.0
+Date: 19.09.2026
+  Changes:
+    - Updated for Factorio 2.1.
+  Bugfixes:
+    - Refrigerators now only receive passive cooling at temperatures of 0 degrees C or below.
+    - Ice is always excluded from generated freezing recipes.
+---------------------------------------------------------------------------------------------------
 Version: 1.1.2
 Date: 31.01.2025
   Info:

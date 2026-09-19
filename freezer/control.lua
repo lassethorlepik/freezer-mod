@@ -101,7 +101,7 @@ end
 local function is_subzero(entity)
     local planet = entity.surface.planet
     if planet then
-        return planet.prototype.surface_properties.temperature or 1 <= 0
+        return (planet.prototype.surface_properties.temperature or 1) <= 0
     end
     return true
 end

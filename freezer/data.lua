@@ -57,7 +57,6 @@ data:extend({
     {
         type = "belt-immunity-equipment",
         name = "cargo-wagon-freezer-equipment",
-        equipment_categories = {"cargo-wagon-freezer"},
         energy_consumption = "2MW",
         energy_source = {
             type = "electric",

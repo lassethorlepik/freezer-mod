@@ -28,7 +28,7 @@ local function get_localized_name(item)
     end
 end
 
-local do_not_freeze = {"ice"}
+local do_not_freeze = {ice = true}
 local input_str = settings.startup["do-not-freeze"].value
 -- Step 1: Remove all spaces from the input string
 local cleaned_str = input_str:gsub("%s+", "")
@@ -103,7 +103,7 @@ data:extend(frozen_items)
 
 local base_recipe = {
     type = "recipe",
-    category = "freezer-category",
+    categories = {"freezer-category"},
     enabled = false,
     energy_required = 3,
     ingredients = {
@@ -130,7 +130,7 @@ for _, item in pairs(frozen_items) do
     local recipe = util.table.deepcopy(base_recipe)
     local o_name = string.sub(item.name, 12)
     recipe.ingredients[2].name = o_name
-    recipe.category = "freezer-cryogenics-category"
+    recipe.categories = {"freezer-cryogenics-category"}
     recipe.allow_productivity = false
     recipe.allow_quality = false
     recipe.results[1].name = item.name
@@ -156,7 +156,7 @@ for _, item in pairs(frozen_items) do
     recipe.localised_name = {"custom.unfreeze", item.localised_name[2]}
     recipe.order = item.order
     recipe.subgroup = "unfreezing-subgroup"
-    recipe.category = "smelting"
+    recipe.categories = {"smelting"}
     recipe.allow_productivity = false
     recipe.allow_quality = false
     recipe.allowed_module_categories = {"efficiency", "speed"}

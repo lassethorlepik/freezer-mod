@@ -1,4 +1,6 @@
 
+local assembler_pictures = require("__base__.prototypes.entity.assembler-pictures")
+
 -- Remnants
 data:extend({
   {
@@ -6,8 +8,6 @@ data:extend({
     name = "freezer",
     icon = "__freezer__/graphics/icons/freezer.png",
     icon_size = 256,
-    source_inventory_size = 1,
-    result_inventory_size = 1,
     minable = {mining_time = 0.5, result = "freezer"},
     flags = {"placeable-player", "player-creation"},
     max_health = 200,
@@ -26,7 +26,6 @@ data:extend({
     module_slots = 4,
     allowed_effects = {"consumption", "speed", "pollution", "quality"},
     --fixed_recipe = "freeze-water",
-    vehicle_impact_sound = {filename = "__base__/sound/car-metal-impact.ogg", volume = 0.65},
     open_sound = {filename = "__base__/sound/machine-open.ogg", volume = 0.85},
     close_sound = {filename = "__base__/sound/machine-close.ogg", volume = 0.75},
     crafting_categories = {"freezer-category", "freezer-cryogenics-category"},
@@ -41,17 +40,14 @@ data:extend({
     fluid_boxes = {
       {
           production_type = "input",
-          pipe_picture = assembler2pipepictures(),
+          pipe_picture = assembler_pictures.assembler2pipepictures,
           pipe_covers = pipecoverspictures(),
-          base_area = 10,
-          base_level = -1,
           pipe_connections = {{ flow_direction="input", position = {0, -1}, direction = 0 }},
           secondary_draw_orders = { north = -1 },
           volume = 100
       }
     },
     working_sound = {
-      audible_distance_modifier = 0.6,
       fade_in_ticks = 4,
       fade_out_ticks = 20,
       sound = { filename = "__base__/sound/electric-furnace.ogg", volume = 0.3 },
@@ -190,7 +186,7 @@ data:extend({
     input_fluid_box = {
         production_type = "input",
         filter = "fluoroketone-cold",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = assembler_pictures.assembler2pipepictures,
         pipe_covers = pipecoverspictures(),
         base_area = 10,
         base_level = -1,
