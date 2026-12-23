@@ -15,14 +15,7 @@ data:extend({
     corpse = "medium-remnants",
     collision_box = {{-1.2, -1.2}, {1.2, 1.2}},
     selection_box = {{-1.5, -1.5}, {1.5, 1.5}},
-    graphics_set = {
-      animation = {
-          filename = "__freezer__/graphics/entity/freezer/freezer.png",
-          width = 256,
-          height = 256,
-          scale = 0.42, --0.375
-      },
-    },
+    graphics_set = require("prototypes.freezer-pictures"),
     module_slots = 4,
     allowed_effects = {"consumption", "speed", "pollution", "quality"},
     --fixed_recipe = "freeze-water",
@@ -75,12 +68,8 @@ data:extend({
         emissions_per_minute = {pollution=2},
     },
     energy_usage = "1MW",
-    picture = {
-      filename = "__freezer__/graphics/entity/spoilables-freezer/spoilables-freezer.png",
-      width = 256,
-      height = 256,
-      scale = 0.375,
-    }
+    animation = require("prototypes.refrigerator-pictures"),
+    continuous_animation = true
   },
   --[[
   {

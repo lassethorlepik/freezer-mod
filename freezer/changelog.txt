@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.3.0
+Date: 23.12.2026
+  Graphics:
+    - New animated model for the freezer, with moving ice behind the window and cold fog.
+    - New animated model for the refrigerator, with visible food behind the doors.
+    - New icons and technology pictures for the freezer and the refrigerator.
+    - New mod thumbnail.
 ---------------------------------------------------------------------------------------------------
 Version: 1.2.0
 Date: 19.09.2026
